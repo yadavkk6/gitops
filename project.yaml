@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: frontend-project
+  namespace: argocd
+spec:
+  description: This project hold new frontend-project
+  sourceRepos: 
+    - https://github.com/yadavkk6/gitops.git
+  destinations: 
+    - https://kubernetes.docker.internal:6443
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+  
